@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# R.Community — сайт-портфолио
 
-## Getting Started
+Тёмный двуязычный сайт-портфолио: русская версия на `/`, английская на `/en`.
+Собран на Next.js 16 (App Router), React 19, TypeScript и Tailwind CSS 4.
 
-First, run the development server:
+## Запуск
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install      # только при первом запуске
+npm run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Продакшен-сборка:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm run start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Что где лежит
 
-## Learn More
+| Файл | Что в нём |
+| --- | --- |
+| `lib/site.ts` | **Контакты и бренд.** Единственный файл, который нужно поправить под себя |
+| `lib/projects.ts` | Работы: описания, стек, скриншоты, ссылки на демо |
+| `lib/copy.ts` | Все тексты сайта на русском и английском |
+| `public/work/` | Скриншоты проектов |
+| `public/photo/` | Фотография |
 
-To learn more about Next.js, take a look at the following resources:
+## Что поменять в первую очередь
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **`lib/projects.ts`** — у каждого проекта есть поле `live: null`.
+   Задеплойте проект и впишите адрес:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```ts
+   live: "https://kiyim.vercel.app",
+   ```
 
-## Deploy on Vercel
+   На карточке сразу появится кнопка «Открыть сайт» вместо «Демо готовится».
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+2. **`lib/site.ts`** — почта и Telegram, если понадобится их сменить.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Как добавить новый проект
+
+1. Положите скриншот в `public/work/` (ширина 1600 px, формат `.webp`).
+2. Добавьте объект в массив `projects` в `lib/projects.ts` — с описаниями
+   на обоих языках. Карточка появится сама; порядок в массиве = порядок
+   на странице.
+
+## Деплой
+
+**Vercel** (проще всего): залейте папку в репозиторий на GitHub → vercel.com →
+New Project → выберите репозиторий → Deploy. Фреймворк определится сам.
+
+**Любой статический хостинг** (GitHub Pages, Netlify, обычный VPS): добавьте
+в `next.config.ts` строку `output: "export"` и выполните `npm run build` —
+готовый сайт появится в папке `out/`. Картинки подключены обычным тегом
+`<img>`, поэтому статический экспорт работает без доработок.
+
+## Проверка с телефона
+
+Запустите `npm run dev`, посмотрите в терминале строку `Network:` и откройте
+этот адрес на телефоне (например `http://192.168.1.118:3000`). Телефон и
+компьютер должны быть в одной Wi-Fi сети.
+
+Адреса локальной сети уже разрешены в `next.config.ts` через
+`allowedDevOrigins` — без этого Next отдаёт 403 на свои js-файлы всем, кроме
+`localhost`, и страница выглядит пустой.
+
+## Что уже учтено
+
+- Обе языковые версии генерируются статически и индексируются отдельно
+  (`<html lang>`, canonical, hreflang).
+- **Сайт не зависит от JavaScript:** весь текст и все картинки видны, даже
+  если скрипты не загрузились. Анимации — это отдельный слой на CSS,
+  который просто не включается там, где не поддерживается.
+- Анимации отключаются у тех, кто включил «уменьшить движение» в системе.
+- Вёрстка проверена от 390 px до 4K.
