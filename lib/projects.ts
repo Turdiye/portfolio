@@ -91,7 +91,7 @@ export const projects: Project[] = [
     image: "/work/nebula.webp",
     accent: ["#7c5cff", "#37e2d5"],
     stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4"],
-    live: "https://nebula-rashid20.vercel.app",
+    live: "https://nebula-puce-five.vercel.app",
     ru: {
       kind: "Продающий лендинг",
       purpose:
