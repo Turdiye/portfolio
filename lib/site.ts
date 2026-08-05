@@ -6,13 +6,20 @@
  */
 
 export const site = {
-  brand: "R.Community",
+  brand: "Rashid Turdiev",
+
+  /** Имя разбито на две части — вторая подсвечивается золотом в шапке и подвале. */
+  brandParts: { first: "Rashid", last: "Turdiev" },
 
   contacts: {
     email: "abdurashidturdiev@icloud.com",
     telegram: {
       label: "@turd13v",
       href: "https://t.me/turd13v",
+    },
+    github: {
+      label: "@Turdiye",
+      href: "https://github.com/Turdiye",
     },
   },
 

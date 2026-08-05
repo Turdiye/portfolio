@@ -1,5 +1,6 @@
 import { copy } from "@/lib/copy";
 import type { Locale } from "@/lib/projects";
+import About from "./About";
 import Backdrop from "./Backdrop";
 import Contact from "./Contact";
 import Footer from "./Footer";
@@ -23,6 +24,7 @@ export default function Landing({ locale }: { locale: Locale }) {
         <Hero t={t} locale={locale} />
         <Ticker t={t} />
         <Stats t={t} />
+        <About t={t} />
         <Work t={t} locale={locale} />
         <Services t={t} />
         <Process t={t} />

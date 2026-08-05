@@ -19,7 +19,10 @@ export default function Contact({ t, locale }: { t: Copy; locale: Locale }) {
     }
   };
 
-  const channels = [{ name: "Telegram", ...site.contacts.telegram }];
+  const channels = [
+    { name: "Telegram", ...site.contacts.telegram },
+    { name: "GitHub", ...site.contacts.github },
+  ];
 
   return (
     <section id="contact" className="scroll-mt-24 border-t border-hair/70 py-24">

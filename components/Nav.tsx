@@ -24,6 +24,7 @@ export default function Nav({ t, locale }: { t: Copy; locale: Locale }) {
   }, []);
 
   const links = [
+    { href: "#about", label: t.nav.about },
     { href: "#work", label: t.nav.work },
     { href: "#services", label: t.nav.services },
     { href: "#process", label: t.nav.process },
@@ -44,11 +45,12 @@ export default function Nav({ t, locale }: { t: Copy; locale: Locale }) {
             className="group flex items-baseline gap-2.5"
           >
             <span className="font-display text-xl font-semibold tracking-tight text-cream">
-              R<span className="text-gold">.</span>Community
+              {site.brandParts.first}{" "}
+              <span className="text-gold">{site.brandParts.last}</span>
             </span>
           </Link>
 
-          <ul className="hidden items-center gap-7 md:flex">
+          <ul className="hidden items-center gap-5 md:flex lg:gap-7">
             {links.map((link) => (
               <li key={link.href}>
                 <a

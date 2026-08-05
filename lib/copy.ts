@@ -4,11 +4,12 @@ export const copy = {
   ru: {
     htmlLang: "ru",
     meta: {
-      title: "R.Community — разработка сайтов под ключ",
+      title: "Rashid Turdiev — разработка сайтов под ключ",
       description:
         "Делаю сайты: лендинги, интернет-магазины, веб-приложения и блоги. React, Next.js, Vue, Astro. Портфолио из пяти проектов.",
     },
     nav: {
+      about: "Обо мне",
       work: "Работы",
       services: "Услуги",
       process: "Процесс",
@@ -22,7 +23,7 @@ export const copy = {
       lead: "Меня зовут Рашид. Делаю сайты под ключ — от первой строчки до рабочей ссылки: лендинги, интернет-магазины, дашборды и веб-приложения. Пишу код сам, поэтому макет и результат не расходятся.",
       ctaPrimary: "Обсудить проект",
       ctaSecondary: "Смотреть работы",
-      photoAlt: "Портрет Рашида, разработчика R.Community",
+      photoAlt: "Портрет Рашида Турдиева, фулстак-разработчика",
     },
     ticker: [
       "разработка сайтов",
@@ -39,6 +40,32 @@ export const copy = {
       { value: "3", label: "экосистемы: React, Vue, Astro" },
       { value: "100%", label: "адаптив: от телефона до 4K" },
     ],
+    about: {
+      label: "Обо мне",
+      title: "Пишу код сам —\nи отвечаю за результат",
+      photoAlt: "Рашид Турдиев за работой",
+      paragraphs: [
+        "Пишу код каждый день. Собрал портфолио из пяти проектов на разных стеках — от React-магазина с интеграцией в Telegram до статического блога на Astro. Учусь быстро и не боюсь новых технологий: Nebula сделана на Next.js 16 и React 19, вышедших буквально недавно.",
+        "Работаю фулстаком: делаю и интерфейс, и всё, что за ним. Начинал с фронтенда — здесь результат виден сразу: интерфейс либо работает и нравится человеку, либо нет, честная обратная связь без долгих объяснений. Но одним интерфейсом дело не заканчивается: форма должна дойти до почты, заказ — до Telegram, данные — до базы. Поэтому серверная часть тоже на мне — API, интеграции, база, деплой и домен. Клиенту не нужно искать второго исполнителя, чтобы сайт заработал по-настоящему.",
+      ],
+      quote: "Пишу код сам, поэтому дизайн и результат не расходятся.",
+      quoteCaption: "Рашид Турдиев · фулстак-разработчик",
+      pointsLabel: "Чем отличаюсь",
+      points: [
+        {
+          name: "Один человек — весь путь",
+          copy: "Дизайн, вёрстка, логика, деплой и домен в одних руках. Не нужно сводить макет одного исполнителя с кодом другого.",
+        },
+        {
+          name: "Показываю, а не рассказываю",
+          copy: "Все пять проектов открываются по ссылке прямо сейчас. Скриншоты сняты с работающих сборок, а не с макетов.",
+        },
+        {
+          name: "Свежий стек без страха",
+          copy: "Next.js 16, React 19, Tailwind 4, Astro — беру актуальные версии и разбираюсь по документации, а не по устаревшим туториалам.",
+        },
+      ],
+    },
     work: {
       label: "Работы",
       title: "Пять проектов,\nдоведённых до конца",
@@ -50,28 +77,50 @@ export const copy = {
       noLive: "Демо готовится",
     },
     services: {
-      label: "Услуги",
-      title: "Что я делаю",
+      label: "Услуги и цены",
+      title: "Что я делаю\nи сколько это стоит",
+      lead: "Цена зависит от объёма: сколько экранов, нужны ли интеграции и админка. Точную сумму называю после разговора — и дальше она не меняется.",
+      priceUnit: "под ключ",
+      priceNote: "Цены указаны за проект под ключ: дизайн, код, деплой и домен.",
       items: [
         {
           name: "Лендинг",
           copy: "Одностраничный сайт под товар, услугу или событие. Структура, тексты в связке с вами, анимации и форма заявки, которая доходит до почты или в Telegram.",
           meta: "до 3 дней",
+          price: "$170 – 200",
         },
         {
           name: "Интернет-магазин",
           copy: "Каталог, карточки товаров, корзина и оформление заказа. Оплата переводом на карту или подключение платёжной системы. Уведомления о заказах — куда удобно.",
           meta: "до 7 дней",
+          price: "$350 – 700",
         },
         {
           name: "Веб-приложение",
           copy: "Интерфейсы, где есть состояние и данные: дашборды, личные кабинеты, калькуляторы, панели с графиками и подключением к API.",
           meta: "до 7 дней",
+          price: "$550 – 1100",
         },
         {
           name: "Блог и контент-сайт",
           copy: "Статьи, портфолио, база знаний. Статическая сборка — сайт грузится мгновенно, дёшев в хостинге и устойчив к нагрузке.",
           meta: "до 3 дней",
+          price: "$150 – 250",
+        },
+      ],
+    },
+    payments: {
+      label: "Оплата",
+      title: "Как принимаю оплату",
+      lead: "Два способа — выбираете удобный при старте проекта. Реквизиты присылаю в переписке.",
+      methods: [
+        {
+          name: "Payoneer",
+          copy: "Международный перевод. Подходит, если вы за пределами Узбекистана и платите в долларах.",
+        },
+        {
+          name: "P2P на карту Visa",
+          copy: "Перевод с карты на карту — занимает пару минут. Удобно для клиентов из Узбекистана и СНГ.",
         },
       ],
     },
@@ -114,11 +163,12 @@ export const copy = {
   en: {
     htmlLang: "en",
     meta: {
-      title: "R.Community — websites built end to end",
+      title: "Rashid Turdiev — websites built end to end",
       description:
         "I build websites: landing pages, online stores, web apps and blogs. React, Next.js, Vue, Astro. A portfolio of five projects.",
     },
     nav: {
+      about: "About",
       work: "Work",
       services: "Services",
       process: "Process",
@@ -132,7 +182,7 @@ export const copy = {
       lead: "I'm Rashid. I build websites end to end — from the first line of code to a working link: landing pages, online stores, dashboards and web apps. I write the code myself, so the design and the result never drift apart.",
       ctaPrimary: "Start a project",
       ctaSecondary: "See the work",
-      photoAlt: "Portrait of Rashid, developer at R.Community",
+      photoAlt: "Portrait of Rashid Turdiev, full-stack developer",
     },
     ticker: [
       "web development",
@@ -149,6 +199,32 @@ export const copy = {
       { value: "3", label: "ecosystems: React, Vue, Astro" },
       { value: "100%", label: "responsive: phone to 4K" },
     ],
+    about: {
+      label: "About me",
+      title: "I write the code —\nand own the result",
+      photoAlt: "Rashid Turdiev at work",
+      paragraphs: [
+        "I write code every day. My portfolio is five projects across different stacks — from a React store wired into Telegram to a static blog on Astro. I learn fast and I'm not afraid of new technology: Nebula is built on Next.js 16 and React 19, both released only recently.",
+        "I work full-stack: I build the interface and everything behind it. Frontend is where I started — the result shows up immediately, an interface either works and feels right to a person or it doesn't, honest feedback with no long explanations needed. But it doesn't stop at the interface: a form has to reach your inbox, an order has to reach Telegram, data has to reach a database. So the server side is mine too — APIs, integrations, database, deployment and domain. No second contractor needed to make the site actually work.",
+      ],
+      quote: "I write the code myself, so the design and the result never drift apart.",
+      quoteCaption: "Rashid Turdiev · full-stack developer",
+      pointsLabel: "What sets me apart",
+      points: [
+        {
+          name: "One person, start to finish",
+          copy: "Design, markup, logic, deployment and domain in one pair of hands. No stitching one freelancer's mockup onto another's code.",
+        },
+        {
+          name: "I show, I don't tell",
+          copy: "All five projects open at a live link right now. Every screenshot is taken from a working build, never from a mockup.",
+        },
+        {
+          name: "Current stack, no fear",
+          copy: "Next.js 16, React 19, Tailwind 4, Astro — I take the current versions and work from the docs, not from outdated tutorials.",
+        },
+      ],
+    },
     work: {
       label: "Work",
       title: "Five projects,\nfinished properly",
@@ -160,28 +236,50 @@ export const copy = {
       noLive: "Demo coming soon",
     },
     services: {
-      label: "Services",
-      title: "What I build",
+      label: "Services & pricing",
+      title: "What I build,\nand what it costs",
+      lead: "Price depends on scope: how many screens, whether you need integrations and an admin panel. I name the exact figure after we talk — and it doesn't move after that.",
+      priceUnit: "all in",
+      priceNote: "Prices are per finished project: design, code, deployment and domain.",
       items: [
         {
           name: "Landing page",
           copy: "A single page for a product, a service or an event. Structure, copy written together with you, motion, and a lead form that actually reaches your inbox or Telegram.",
           meta: "up to 3 days",
+          price: "$170 – 200",
         },
         {
           name: "Online store",
           copy: "Catalogue, product pages, cart and checkout. Card transfer or a payment provider, plus order notifications wherever you want them.",
           meta: "up to 7 days",
+          price: "$350 – 700",
         },
         {
           name: "Web app",
           copy: "Interfaces with state and data: dashboards, client portals, calculators, panels with charts and API integrations.",
           meta: "up to 7 days",
+          price: "$550 – 1100",
         },
         {
           name: "Blog & content site",
           copy: "Articles, portfolios, knowledge bases. Statically built — instant to load, cheap to host and unbothered by traffic spikes.",
           meta: "up to 3 days",
+          price: "$150 – 250",
+        },
+      ],
+    },
+    payments: {
+      label: "Payment",
+      title: "How I take payment",
+      lead: "Two options — pick whichever suits you when we start. I send the details over chat.",
+      methods: [
+        {
+          name: "Payoneer",
+          copy: "International transfer. The right choice if you're outside Uzbekistan and paying in dollars.",
+        },
+        {
+          name: "P2P to a Visa card",
+          copy: "Card-to-card transfer, done in a couple of minutes. Convenient for clients in Uzbekistan and the CIS.",
         },
       ],
     },
